@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajay Pathak — Senior / Staff Mobile Engineer</title>
+<meta name="description" content="Ajay Pathak — Senior / Staff Mobile Engineer (React Native). 6+ years shipping fintech &amp; commerce apps at scale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:            #0B1220;
+    --bg-alt:        #0E1729;
+    --surface:       #121D33;
+    --surface-2:     #16223B;
+    --border:        #223255;
+    --border-soft:   #1A2740;
+    --text:          #E7ECF3;
+    --text-dim:      #A9B6CC;
+    --text-mute:     #7A87A0;
+    --accent:        #34D399;
+    --accent-dim:    #1F7A5C;
+    --accent-2:      #F5A623;
+    --accent-2-dim:  #8A650F;
+    --radius:        10px;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(52,211,153,0.07), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(245,166,35,0.05), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; }
+  ::selection{ background:var(--accent); color:#04150F; }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:0 24px; }
+
+  /* ---------- background grid texture ---------- */
+  .grid-tex{
+    position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.5;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:42px 42px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+  }
+
+  /* ---------- top nav / pipeline bar ---------- */
+  .pipeline-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,18,32,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .pipeline-inner{
+    max-width:920px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; gap:18px;
+    font-family:var(--mono); font-size:12.5px;
+  }
+  .pipeline-brand{ color:var(--accent); font-weight:700; letter-spacing:0.02em; white-space:nowrap; }
+  .pipeline-stages{ display:flex; align-items:center; gap:0; flex:1; overflow-x:auto; }
+  .pipeline-stage{
+    display:flex; align-items:center; gap:8px; padding:6px 12px; white-space:nowrap;
+    color:var(--text-mute); text-decoration:none; border-radius:20px; transition:color .15s ease, background .15s ease;
+  }
+  .pipeline-stage:hover{ color:var(--text); background:var(--surface); }
+  .pipeline-dot{ width:6px; height:6px; border-radius:50%; background:var(--border); flex-shrink:0; }
+  .pipeline-stage.is-active{ color:var(--accent); }
+  .pipeline-stage.is-active .pipeline-dot{ background:var(--accent); box-shadow:0 0 0 3px rgba(52,211,153,0.18); }
+
+  /* ---------- hero ---------- */
+  .hero{ position:relative; z-index:1; padding:74px 0 46px; }
+  .prompt-line{
+    font-family:var(--mono); font-size:13.5px; color:var(--accent);
+    display:flex; align-items:center; gap:2px; margin-bottom:22px;
+  }
+  .prompt-line .sym{ color:var(--text-mute); }
+  .caret{
+    display:inline-block; width:8px; height:16px; background:var(--accent);
+    margin-left:4px; animation:blink 1.05s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero h1{
+    font-family:var(--mono); font-weight:800; letter-spacing:-0.01em;
+    font-size:clamp(34px, 6vw, 54px); margin:0 0 10px; color:var(--text);
+  }
+  .hero h1 .dot{ color:var(--accent); }
+  .hero .role{
+    font-size:clamp(15px,2.2vw,18px); color:var(--text-dim); margin:0 0 26px; max-width:640px;
+  }
+  .hero .role strong{ color:var(--text); font-weight:600; }
+
+  .badges{ display:flex; flex-wrap:wrap; gap:9px; margin-bottom:30px; }
+  .badge{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.01em;
+    padding:7px 12px; border-radius:7px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text-dim);
+    display:flex; align-items:center; gap:7px;
+  }
+  .badge .k{ color:var(--text-mute); }
+  .badge .v{ color:var(--accent); font-weight:600; }
+  .badge.amber .v{ color:var(--accent-2); }
+
+  .hero-links{ display:flex; flex-wrap:wrap; gap:12px; }
+  .btn{
+    font-family:var(--mono); font-size:13px; font-weight:600;
+    padding:10px 18px; border-radius:8px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .15s ease, background .15s ease, border-color .15s ease;
+    border:1px solid var(--border);
+  }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn-primary{ background:var(--accent); color:#04150F; border-color:var(--accent); }
+  .btn-primary:hover{ background:#3fe0a8; }
+  .btn-ghost{ background:transparent; color:var(--text-dim); }
+  .btn-ghost:hover{ border-color:var(--accent-dim); color:var(--text); }
+
+  /* ---------- sections ---------- */
+  section{ position:relative; z-index:1; padding:52px 0; border-top:1px solid var(--border-soft); }
+  .sec-label{
+    font-family:var(--mono); font-size:12.5px; color:var(--text-mute);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .sec-label .sym{ color:var(--accent); }
+  .sec-label .rule{ flex:1; height:1px; background:var(--border-soft); }
+
+  .lede{ font-size:16px; color:var(--text-dim); max-width:700px; }
+  .lede strong{ color:var(--text); font-weight:600; }
+
+  /* ---------- skills ---------- */
+  .skill-groups{ display:grid; gap:16px; }
+  .skill-group{
+    background:var(--surface); border:1px solid var(--border-soft); border-radius:var(--radius);
+    padding:16px 18px;
+  }
+  .skill-group h3{
+    font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.06em;
+    color:var(--accent-2); margin:0 0 12px; font-weight:600;
+  }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-family:var(--mono); font-size:12.5px; color:var(--text-dim);
+    background:var(--surface-2); border:1px solid var(--border); border-radius:6px; padding:5px 10px;
+  }
+
+  /* ---------- experience: git log style ---------- */
+  .log-entry{ margin-bottom:38px; }
+  .log-entry:last-child{ margin-bottom:0; }
+  .commit-head{
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:6px;
+    font-family:var(--mono); font-size:12.5px;
+  }
+  .commit-hash{ color:var(--accent); font-weight:700; }
+  .commit-tag{
+    color:var(--accent-2); background:rgba(245,166,35,0.1); border:1px solid rgba(245,166,35,0.3);
+    padding:2px 8px; border-radius:4px; font-size:11px;
+  }
+  .commit-date{ color:var(--text-mute); margin-left:auto; }
+  .commit-title{ font-size:19px; font-weight:700; color:var(--text); margin:2px 0 2px; font-family:var(--sans); }
+  .commit-meta{ font-size:13.5px; color:var(--text-mute); margin-bottom:14px; font-style:italic; }
+  .diff{ list-style:none; margin:0; padding:0 0 0 2px; border-left:2px solid var(--border-soft); }
+  .diff li{
+    position:relative; padding:4px 0 4px 22px; color:var(--text-dim); font-size:14.5px;
+  }
+  .diff li::before{
+    content:'+'; position:absolute; left:0; top:4px; color:var(--accent);
+    font-family:var(--mono); font-weight:700;
+  }
+  .diff li strong{ color:var(--text); font-weight:600; }
+  .impact-line{
+    margin-top:14px; padding:12px 14px; background:var(--surface); border:1px solid var(--border-soft);
+    border-radius:8px; font-size:13.5px; color:var(--text-dim);
+  }
+  .impact-line .k{ font-family:var(--mono); color:var(--accent); font-weight:700; margin-right:6px; }
+
+  .log-entry.compact .commit-title{ font-size:16px; }
+  .log-entry.compact .diff li{ font-size:13.5px; }
+
+  /* ---------- projects ---------- */
+  .repo-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:16px; }
+  .repo-card{
+    background:var(--surface); border:1px solid var(--border-soft); border-radius:var(--radius);
+    padding:18px; display:flex; flex-direction:column; gap:10px; transition:border-color .15s ease, transform .15s ease;
+  }
+  .repo-card:hover{ border-color:var(--accent-dim); transform:translateY(-2px); }
+  .repo-name{
+    font-family:var(--mono); font-weight:700; font-size:15px; color:var(--text);
+    display:flex; align-items:center; gap:8px;
+  }
+  .repo-name .icon{ color:var(--accent); font-size:14px; }
+  .repo-desc{ font-size:13.5px; color:var(--text-dim); flex:1; }
+  .repo-stats{ display:flex; gap:14px; font-family:var(--mono); font-size:12px; color:var(--text-mute); }
+  .repo-stats span{ display:flex; align-items:center; gap:5px; }
+  .repo-stats .star{ color:var(--accent-2); }
+  .repo-topics{ display:flex; flex-wrap:wrap; gap:6px; margin-top:2px; }
+  .topic{
+    font-size:11px; font-family:var(--mono); color:var(--accent); background:rgba(52,211,153,0.08);
+    border:1px solid rgba(52,211,153,0.25); border-radius:20px; padding:3px 9px;
+  }
+
+  /* ---------- awards / education strip ---------- */
+  .strip{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .strip-item{
+    background:var(--surface); border:1px solid var(--border-soft); border-radius:var(--radius); padding:16px 18px;
+  }
+  .strip-item .tag{ font-family:var(--mono); font-size:11px; color:var(--accent-2); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px; }
+  .strip-item h4{ margin:0 0 4px; font-size:15px; color:var(--text); }
+  .strip-item p{ margin:0; font-size:13px; color:var(--text-mute); }
+
+  /* ---------- footer ---------- */
+  footer{ position:relative; z-index:1; padding:46px 0 60px; text-align:center; }
+  footer .sign{ font-family:var(--mono); font-size:13px; color:var(--text-mute); margin-bottom:16px; }
+  footer .foot-links{ display:flex; justify-content:center; gap:22px; flex-wrap:wrap; margin-bottom:18px; }
+  footer .foot-links a{ font-family:var(--mono); font-size:13px; color:var(--text-dim); text-decoration:none; border-bottom:1px solid transparent; }
+  footer .foot-links a:hover{ color:var(--accent); border-color:var(--accent); }
+  footer .copyright{ font-size:11.5px; color:var(--text-mute); font-family:var(--mono); }
+
+  @media (max-width: 640px){
+    .pipeline-brand{ display:none; }
+    .commit-date{ margin-left:0; }
+    .hero{ padding-top:56px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .caret{ animation:none; opacity:1; }
+    html{ scroll-behavior:auto; }
+    .repo-card, .btn{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-tex" aria-hidden="true"></div>
+
+<nav class="pipeline-nav" aria-label="Section navigation">
+  <div class="pipeline-inner">
+    <span class="pipeline-brand">ajay@mobile:~$</span>
+    <div class="pipeline-stages">
+      <a class="pipeline-stage is-active" href="#summary"><span class="pipeline-dot"></span>architect</a>
+      <a class="pipeline-stage" href="#skills"><span class="pipeline-dot"></span>build</a>
+      <a class="pipeline-stage" href="#experience"><span class="pipeline-dot"></span>ship</a>
+      <a class="pipeline-stage" href="#projects"><span class="pipeline-dot"></span>scale</a>
+      <a class="pipeline-stage" href="#awards"><span class="pipeline-dot"></span>mentor</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div class="prompt-line"><span class="sym">$</span>&nbsp;whoami<span class="caret" aria-hidden="true"></span></div>
+    <h1>Ajay Pathak<span class="dot">.</span></h1>
+    <p class="role">
+      <strong>Senior / Staff Mobile Engineer</strong> — React Native &amp; Systems Architecture.
+      6+ years leading fintech and commerce products end-to-end, from cloud infrastructure to
+      release pipelines to a 4-engineer frontend team.
+    </p>
+
+    <div class="badges">
+      <span class="badge"><span class="k">downloads</span><span class="v">100K+</span></span>
+      <span class="badge"><span class="k">MAU</span><span class="v">85K</span></span>
+      <span class="badge"><span class="k">crash-free</span><span class="v">99.2%</span></span>
+      <span class="badge amber"><span class="k">rating</span><span class="v">4.5★</span></span>
+      <span class="badge"><span class="k">team</span><span class="v">4 engineers</span></span>
+    </div>
+
+    <div class="hero-links">
+      <a class="btn btn-primary" href="mailto:ajaypathakcse2@gmail.com">↳ Email me</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/ajay-pathak-268477171/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/ajaypathakcse2" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="tel:+918299559840">+91 82995 59840</a>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section id="summary">
+    <div class="sec-label"><span class="sym">#</span> ~/summary<span class="rule"></span></div>
+    <p class="lede">
+      Mobile engineer with <strong>6+ years</strong> leading fintech and commerce products
+      end-to-end — from architecture and cloud infrastructure to release and team leadership.
+      Currently lead a <strong>4-engineer frontend team</strong> and own a <strong>3-app product
+      suite</strong> (100K+ downloads, 85K MAU) built from scratch, partnering directly with
+      product on feature strategy and marketing on user-insight instrumentation. Deep expertise
+      in React Native, Next.js, TypeScript, real-time systems, and cloud/CDN architecture.
+    </p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-label"><span class="sym">#</span> ~/skills<span class="rule"></span></div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3>Languages &amp; Frameworks</h3>
+        <div class="chips">
+          <span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Java</span>
+          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Dart</span>
+          <span class="chip">React Native</span><span class="chip">React</span><span class="chip">Next.js</span>
+          <span class="chip">Flutter</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Native, Architecture &amp; Security</h3>
+        <div class="chips">
+          <span class="chip">Native Modules</span><span class="chip">Turbo Modules</span>
+          <span class="chip">iOS/Android Bridging</span><span class="chip">Modular Architecture</span>
+          <span class="chip">SSL Certificate Pinning</span><span class="chip">ProGuard</span>
+          <span class="chip">Redux</span><span class="chip">Zustand</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Systems &amp; Integrations</h3>
+        <div class="chips">
+          <span class="chip">REST</span><span class="chip">GraphQL</span><span class="chip">WebSockets</span>
+          <span class="chip">Firebase</span><span class="chip">GCP</span><span class="chip">Amazon S3 + CDN</span>
+          <span class="chip">Google Maps</span><span class="chip">ICICI Payment Gateway</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Delivery, Release &amp; Observability</h3>
+        <div class="chips">
+          <span class="chip">Git/GitHub</span><span class="chip">Fastlane</span><span class="chip">GitHub Actions</span>
+          <span class="chip">CodePush</span><span class="chip">Xcode</span><span class="chip">App Store Connect</span>
+          <span class="chip">TestFlight</span><span class="chip">Jest</span><span class="chip">Detox</span>
+          <span class="chip">Sentry</span><span class="chip">Mixpanel</span><span class="chip">CleverTap</span>
+          <span class="chip">Google Analytics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-label"><span class="sym">$</span> git log --oneline --decorate<span class="rule"></span></div>
+
+    <div class="log-entry">
+      <div class="commit-head">
+        <span class="commit-hash">a3f9c21</span>
+        <span class="commit-tag">tag: staff-scope</span>
+        <span class="commit-date">Apr 2024 — Present</span>
+      </div>
+      <div class="commit-title">SDE-II — Lead Mobile Engineer</div>
+      <div class="commit-meta">Spares Superhero Pvt. Ltd., Gurgaon</div>
+      <ul class="diff">
+        <li>Lead a <strong>4-engineer frontend team</strong> (React Native + Next.js); own architecture decisions, sprint planning, code/design reviews, and delivery for the Partnr product suite — <strong>3 apps built from scratch</strong>.</li>
+        <li>Architected the client-side system split (native mobile vs. web) and real-time order-tracking data flow, trading off WebSocket push vs. polling for battery/data cost on field-force devices at scale.</li>
+        <li>Built a custom <strong>Turbo Native Module</strong> bridging iOS/Android APIs to enable dynamic app icon switching in Partnr.</li>
+        <li>Implemented <strong>SSL certificate pinning</strong> and <strong>ProGuard</strong> obfuscation for network and app-level security; integrated the <strong>ICICI payment gateway</strong> for transactions.</li>
+        <li>Own cloud infrastructure — Firebase, GCP, Google Maps, and Amazon S3 with CDN — and made the CDN + S3 split decision to cut media load latency and origin cost across all three apps.</li>
+        <li>Own full release pipeline — Play Store, App Store (Xcode, App Store Connect, TestFlight), and web deployment; Git/GitHub with tagged releases; CI/CD via GitHub Actions + Fastlane; CodePush OTA cut critical-fix rollout from days to minutes; Gradle/CI tuning cut Android build time ~40%.</li>
+        <li>Partner directly with <strong>Product</strong> to scope and prioritize new features, and with <strong>Marketing</strong> to define event tracking that feeds user-insight and funnel decisions.</li>
+        <li>Mobile SPOC for backend and product — discuss and decide REST contracts directly with backend engineers, ensuring backward compatibility across releases.</li>
+      </ul>
+      <div class="impact-line"><span class="k">impact:</span>Partnr app: 1L+ downloads, 35K DAU / 85K MAU, 99.2% crash-free, 4.5★ rating (up from 3.5★). Built PartnrShip and Partnr Sales from zero to production.</div>
+    </div>
+
+    <div class="log-entry compact">
+      <div class="commit-head">
+        <span class="commit-hash">7c2e88f</span>
+        <span class="commit-tag">tag: hero-award</span>
+        <span class="commit-date">Oct 2022 — Apr 2024</span>
+      </div>
+      <div class="commit-title">SDE-I — Senior Mobile Engineer</div>
+      <div class="commit-meta">Recrosoft Technologies, Bangalore</div>
+      <ul class="diff">
+        <li>Led frontend for a large-scale E-Book platform; built and maintained CI/CD pipelines; mentored 3 engineers. Hero Award recipient for delivery excellence.</li>
+      </ul>
+    </div>
+
+    <div class="log-entry compact">
+      <div class="commit-head">
+        <span class="commit-hash">1a05de4</span>
+        <span class="commit-tag">tag: foundation</span>
+        <span class="commit-date">Jul 2020 — Oct 2022</span>
+      </div>
+      <div class="commit-title">Software Engineer (Mobile)</div>
+      <div class="commit-meta">Daffodil Software Pvt. Ltd., Hisar</div>
+      <ul class="diff">
+        <li>Built cross-platform features (Flutter/React Native) incl. FCM, deep linking; shipped Pine Labs One, a BLoC-architected POS app.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-label"><span class="sym">#</span> ~/projects<span class="rule"></span></div>
+    <div class="repo-grid">
+      <div class="repo-card">
+        <div class="repo-name"><span class="icon">▣</span>partnr-app</div>
+        <p class="repo-desc">Customer commerce app — voice search, image search, secure payments, real-time order tracking.</p>
+        <div class="repo-stats">
+          <span class="star">★ 4.5</span>
+          <span>⬇ 100K+</span>
+          <span>◍ 99.2% stable</span>
+        </div>
+        <div class="repo-topics">
+          <span class="topic">react-native</span><span class="topic">firebase</span><span class="topic">redux</span><span class="topic">clevertap</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="repo-name"><span class="icon">▣</span>partnr-sales-app</div>
+        <p class="repo-desc">Field-force productivity tool — visit planning, order placement, payment reminders, geo-discovery of mechanics.</p>
+        <div class="repo-stats">
+          <span>◍ internal tool</span>
+        </div>
+        <div class="repo-topics">
+          <span class="topic">geo-tracking</span><span class="topic">react-native</span><span class="topic">task-mgmt</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="repo-name"><span class="icon">▣</span>partnr-ship</div>
+        <p class="repo-desc">Transport management app — delivery routing, live geo-tracking, rider SOS button, in-app payment collection.</p>
+        <div class="repo-stats">
+          <span>◍ built from scratch</span>
+        </div>
+        <div class="repo-topics">
+          <span class="topic">logistics</span><span class="topic">real-time</span><span class="topic">payments</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="repo-name"><span class="icon">▣</span>other-ventures</div>
+        <p class="repo-desc">MyPlutus (fintech, session mgmt) · DIGI-MR (video calling platform) · Pine Labs One (POS, Flutter/BLoC) · GPS Energia (solar monitoring).</p>
+        <div class="repo-stats">
+          <span>◍ 4 shipped</span>
+        </div>
+        <div class="repo-topics">
+          <span class="topic">flutter</span><span class="topic">fintech</span><span class="topic">iot</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS / EDUCATION -->
+  <section id="awards">
+    <div class="sec-label"><span class="sym">#</span> ~/awards &amp; ~/education<span class="rule"></span></div>
+    <div class="strip">
+      <div class="strip-item">
+        <div class="tag">Award · 2025</div>
+        <h4>Excellence Award — Spares Superhero (Partnr)</h4>
+        <p>Recognized for contribution and on-time, quality delivery.</p>
+      </div>
+      <div class="strip-item">
+        <div class="tag">Award · 2023</div>
+        <h4>Hero Award — Recrosoft Technologies</h4>
+        <p>Leadership, ownership, and delivery excellence.</p>
+      </div>
+      <div class="strip-item">
+        <div class="tag">Education · 2016–2020</div>
+        <h4>B.Tech, Computer Science</h4>
+        <p>Dr. A. P. J. Abdul Kalam Technical University, Lucknow</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="sign">// built to ship, not just to demo</div>
+  <div class="foot-links">
+    <a href="mailto:ajaypathakcse2@gmail.com">ajaypathakcse2@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ajay-pathak-268477171/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/ajaypathakcse2" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <div class="copyright">© 2026 Ajay Pathak. Gurugram, India.</div>
+</footer>
+
+<script>
+  // Scrollspy for pipeline nav
+  const stages = document.querySelectorAll('.pipeline-stage');
+  const sections = Array.from(stages).map(a => document.querySelector(a.getAttribute('href')));
+  const setActive = () => {
+    let idx = 0;
+    const y = window.scrollY + 120;
+    sections.forEach((sec, i) => { if (sec && sec.offsetTop <= y) idx = i; });
+    stages.forEach((a,i) => a.classList.toggle('is-active', i === idx));
+  };
+  document.addEventListener('scroll', setActive, { passive:true });
+  setActive();
+</script>
+
+</body>
+</html>
